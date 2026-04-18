@@ -59,6 +59,8 @@ function funcion_explicacion(){
         <p> Además, se ha eliminado el botón de búsqueda en pro de una búsqueda en tiempo real con un debounce de 300 ms. Esta decisión mejora la experiencia de usuario al reducir la fricción, eliminando la necesidad de interacción adicional y proporcionando resultados de forma progresiva a medida que el usuario escribe. </p> 
         <p> El uso de debounce permite agrupar las pulsaciones del usuario y evitar un exceso de peticiones al backend, logrando un equilibrio entre inmediatez en la respuesta y eficiencia en el consumo de recursos. </p>
         <p>Técnicamente, usé las funciones estándar de WordPress para encolar scripts y estilos, y localicé los datos AJAX desde PHP. La respuesta se maneja con wp_ajax para que funcione tanto para usuarios logueados como no. Todo esto mantiene la seguridad con nonces y sanitización.</p>
+        <p>Como mejora de experiencia de usuario, se ha añadido un skeleton loader en la tabla de usuarios. Este permite mostrar un estado de carga visual mientras se obtienen los datos desde la API, evitando que la interfaz quede en blanco y proporcionando feedback inmediato al usuario. </p> 
+        <p> De esta forma, se mejora la percepción de rendimiento y se comunica claramente que el sistema está procesando la solicitud, reduciendo la incertidumbre durante las llamadas AJAX.</p>
     </div>';
 
     echo '
