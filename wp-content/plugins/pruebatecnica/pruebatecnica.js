@@ -7,8 +7,40 @@
     };
     var debounceTimer = null;
     var debounceMs = 150;
+    var skeletonRows = 5;
+
+    function renderSkeletonTable() {
+        var rows = '';
+        var i;
+        var j;
+
+        for (i = 0; i < skeletonRows; i += 1) {
+            rows += '<tr>';
+            for (j = 0; j < 5; j += 1) {
+                rows += '<td><span class="pruebatecnica-skeleton-line"></span></td>';
+            }
+            rows += '</tr>';
+        }
+
+        return (
+            '<table class="pruebatecnica-tabla pruebatecnica-tabla--skeleton">' +
+                '<thead>' +
+                    '<tr>' +
+                        '<th>Username</th>' +
+                        '<th>Nombre</th>' +
+                        '<th>Apellido1</th>' +
+                        '<th>Apellido2</th>' +
+                        '<th>Correo electronico</th>' +
+                    '</tr>' +
+                '</thead>' +
+                '<tbody>' + rows + '</tbody>' +
+            '</table>'
+        );
+    }
 
     function cargarUsuarios() {
+        $('#pruebatecnica-resultado').addClass('pruebatecnica-loading').html(renderSkeletonTable());
+
         $.ajax({
             url: PruebaTecnicaAjax.ajaxUrl,
             type: 'POST',
@@ -28,6 +60,8 @@
             }
         }).fail(function() {
             $('#pruebatecnica-resultado').html('<p>Error en la llamada AJAX.</p>');
+        }).always(function() {
+            $('#pruebatecnica-resultado').removeClass('pruebatecnica-loading');
         });
     }
 
