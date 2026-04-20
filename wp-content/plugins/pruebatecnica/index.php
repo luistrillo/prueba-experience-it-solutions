@@ -119,7 +119,7 @@ function pruebatecnica_simular_api_post_usuarios() {
         $headers['Authorization'] = 'Bearer ' . API_KEY;
     }
 
-    $response = wp_remote_get(
+    $response = wp_remote_post(
         $api_url,
         array(
             'timeout' => 5,
